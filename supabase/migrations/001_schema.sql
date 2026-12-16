@@ -145,6 +145,14 @@ create trigger on_auth_user_created
   for each row execute function public.handle_new_user();
 
 -- ---------------------------------------------------------------
+-- API access: signed-in users may use these tables (RLS below limits rows).
+-- Newer Supabase projects do not grant this automatically.
+-- ---------------------------------------------------------------
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.profiles, public.shoes, public.runs, public.conversations, public.messages to authenticated;
+grant select on public.shoe_mileage to authenticated;
+
+-- ---------------------------------------------------------------
 -- Row-level security: every user sees and changes only their own rows
 -- ---------------------------------------------------------------
 alter table public.profiles enable row level security;

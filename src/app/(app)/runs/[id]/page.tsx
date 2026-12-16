@@ -80,7 +80,7 @@ export default async function RunPage({ params }: { params: Promise<{ id: string
 
       <section>
         <h2 className="section-title mb-3">Recommendations for this run</h2>
-        <RunRecommendations ctx={ctx} profile={profile} shoes={shoes} runId={run.id} completed={done} />
+        <RunRecommendations key={run.status} ctx={ctx} profile={profile} shoes={shoes} runId={run.id} completed={done} />
       </section>
     </div>
   );
